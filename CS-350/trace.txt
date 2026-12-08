@@ -1,0 +1,6 @@
+sudo bpftrace -e 'uprobe:/home/vboxuser/Documents/CS-350/CS-350/n_body_improve:nbody {@start[tid] = nsecs;} uretprobe:/home/vboxuser/Documents/CS-350/CS-350/n_body_improve:nbody /@start[tid]/ {@ns = hist(nsecs-@start[tid]);delete(@start[tid]); }'
+
+sudo bpftrace -e 'uprobe:/home/vboxuser/Documents/CS-350/CS-350/n_body_second:nbody {@start[tid] = nsecs;} uretprobe:/home/vboxuser/Documents/CS-350/CS-350/n_body_second:nbody /@start[tid]/ {@ns = hist(nsecs-@start[tid]);delete(@start[tid]); }'
+
+sudo bpftrace -e 'uprobe:/home/vboxuser/Documents/CS-350/CS-350/parallel_n_body:nbody {@start[tid] = nsecs;} uretprobe:/home/vboxuser/Documents/CS-350/CS-350/parallel_n_body:nbody /@start[tid]/ {@ns = hist(nsecs-@start[tid]);delete(@start[tid]); }'
+
